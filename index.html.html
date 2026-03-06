@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kunal Choudhary — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --dark:#0d0d0d;
+  --card:#111;
+  --card2:#161616;
+  --border:#222;
+  --green:#aaff00;
+  --green2:#88dd00;
+  --green-glow:rgba(170,255,0,0.25);
+  --white:#ffffff;
+  --muted:#888;
+  --ff-h:'Bebas Neue',sans-serif;
+  --ff-b:'Outfit',sans-serif;
+  --ff-m:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--ff-b);overflow-x:hidden;cursor:none;}
+
+/* ─── CURSOR ─── */
+#cur{position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;}
+#cur-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--green);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .08s linear;opacity:.55;}
+#cur.big{width:16px;height:16px;}
+#cur-ring.big{width:52px;height:52px;opacity:.2;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  z-index:600;
+  display:flex;align-items:center;justify-content:space-between;gap:60px;
+  background:rgba(20,20,20,.75);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:50px;
+  padding:14px 40px;
+  min-width:720px;
+  transition:all .3s;
+}
+nav.top{top:20px;}
+nav.scrolled{top:10px;padding:10px 36px;background:rgba(12,12,12,.92);}
+.logo{font-family:var(--ff-h);font-size:1.6rem;letter-spacing:3px;text-decoration:none;color:var(--green);text-shadow:0 0 16px var(--green-glow);}
+.logo span{color:var(--white);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:.88rem;font-weight:500;color:rgba(255,255,255,.65);
+  text-decoration:none;transition:color .2s;position:relative;letter-spacing:.5px;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--green);transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+
+/* ─── HERO ─── */
+#home{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:100px 40px 60px;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+
+/* Flying app logos */
+.app-logos{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.app-logo{
+  position:absolute;
+  width:36px;height:36px;
+  background:rgba(30,30,30,.85);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.58rem;font-weight:700;
+  font-family:var(--ff-m);
+  letter-spacing:1px;
+  color:rgba(255,255,255,.5);
+  backdrop-filter:blur(6px);
+  animation:fly linear infinite;
+  will-change:transform;
+}
+.app-logo .ico{font-size:1.3rem;}
+@keyframes fly{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+  5%{opacity:1;}
+  95%{opacity:.7;}
+  100%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:0;}
+}
+
+/* Profile */
+.hero-avatar{
+  position:relative;z-index:2;
+  width:200px;height:200px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.15);
+  overflow:hidden;
+  margin-bottom:32px;
+  background:linear-gradient(135deg,#f5a623,#f0760a);
+  box-shadow:0 0 80px rgba(245,166,35,.25);
+  animation:avatarIn .8s cubic-bezier(.34,1.56,.64,1) forwards;
+  opacity:0;
+}
+@keyframes avatarIn{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-avatar-inner{
+  width:100%;height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
+  font-family:var(--ff-h);font-size:3.5rem;color:rgba(255,255,255,.15);
+  overflow:hidden;
+  background:linear-gradient(160deg,#f5a623 0%,#e06400 100%);
+}
+.avatar-img{width:100%;height:100%;object-fit:cover;}
+/* Floating small icons on avatar rim */
+.avatar-badge{
+  position:absolute;
+  width:36px;height:36px;
+  background:#1a1a2e;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-m);font-size:.55rem;font-weight:700;
+  animation:orbit 6s linear infinite;
+}
+.avatar-badge.b1{bottom:4px;left:-12px;animation-delay:0s;}
+.avatar-badge.b2{bottom:4px;right:-12px;animation-delay:-3s;}
+@keyframes orbit{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.hero-title{
+  font-family:var(--ff-h);
+  font-size:clamp(36px,5vw,62px);
+  line-height:1.15;letter-spacing:1px;
+  max-width:700px;z-index:2;position:relative;
+  opacity:0;animation:fadeUp .7s .4s forwards;
+}
+.hero-title .green{color:var(--green);text-shadow:0 0 30px var(--green-glow);}
+.hero-sub{
+  font-size:1rem;font-weight:300;color:var(--muted);
+  margin:16px 0 36px;max-width:500px;z-index:2;position:relative;
+  opacity:0;animation:fadeUp .7s .55s forwards;
+}
+
+/* CTA Button */
+.cta-btn{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--green);color:var(--black);
+  font-family:var(--ff-b);font-size:.95rem;font-weight:700;
+  padding:16px 32px 16px 36px;
+  border-radius:50px;text-decoration:none;cursor:none;
+  transition:transform .2s,box-shadow .2s;
+  opacity:0;animation:fadeUp .7s .7s forwards;
+  border:none;
+}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 8px 40px var(--green-glow);}
+.cta-arrow{
+  width:38px;height:38px;background:var(--black);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;transition:all .3s;
+  box-shadow:inset 0 0 0 0 var(--green);
+  color:var(--white);
+  position:relative;
+}
+.cta-btn:hover .cta-arrow,.cta-btn.clicked .cta-arrow{
+  box-shadow:inset 0 0 0 38px var(--green),0 0 24px var(--green-glow),0 0 60px var(--green-glow);
+  color:var(--black);
+}
+.cta-btn.clicked{box-shadow:0 0 0 4px var(--green),0 0 60px var(--green-glow),0 8px 40px var(--green-glow);}
+
+/* ─── SECTION BASE ─── */
+section{padding:100px 80px;}
+.sec-eyebrow{
+  font-family:var(--ff-m);font-size:.68rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--green);margin-bottom:10px;
+}
+.sec-heading{
+  font-family:var(--ff-h);
+  font-size:clamp(44px,5.5vw,80px);
+  line-height:.95;letter-spacing:1px;
+  margin-bottom:60px;
+}
+
+/* ─── ABOUT ─── */
+#about{background:var(--dark);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.about-img-col{position:relative;}
+.about-photo{
+  width:100%;aspect-ratio:3/4;
+  background:linear-gradient(160deg,#1a1a1a,#0d0d0d);
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+.about-photo-placeholder{
+  font-family:var(--ff-h);font-size:8rem;
+  color:rgba(170,255,0,.06);letter-spacing:4px;
+}
+.photo-tag{
+  position:absolute;bottom:20px;left:20px;
+  background:rgba(10,10,10,.9);border:1px solid var(--border);
+  font-family:var(--ff-m);font-size:.62rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--green);padding:6px 14px;border-radius:4px;
+}
+.ab-box1{position:absolute;bottom:-18px;right:-18px;width:80px;height:80px;background:var(--green);border-radius:4px;z-index:-1;}
+.ab-box2{position:absolute;top:-18px;left:-18px;width:50px;height:50px;border:2px solid var(--green);border-radius:4px;z-index:-1;}
+.about-text p{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:32px;}
+.info-list{margin-bottom:32px;display:flex;flex-direction:column;gap:0;}
+.info-row{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--border);padding:12px 0;}
+.info-row:first-child{border-top:1px solid var(--border);}
+.ik{font-weight:600;font-size:.88rem;color:var(--white);}
+.iv{font-size:.88rem;color:var(--muted);}
+.projects-badge{
+  display:inline-flex;align-items:baseline;gap:8px;margin-bottom:28px;
+}
+.proj-num{font-family:var(--ff-h);font-size:3rem;color:var(--green);line-height:1;}
+.proj-txt{font-size:.95rem;color:var(--muted);}
+.about-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--green);color:var(--black);
+  font-weight:700;font-size:.88rem;
+  padding:14px 28px 14px 32px;border-radius:50px;
+  text-decoration:none;cursor:none;
+  transition:transform .2s,box-shadow .2s;
+}
+.about-btn:hover{transform:translateY(-3px);box-shadow:0 8px 36px var(--green-glow);}
+.about-btn .arr{
+  width:32px;height:32px;background:var(--black);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:box-shadow .3s;
+}
+.about-btn:hover .arr,.about-btn.clicked .arr{
+  box-shadow:inset 0 0 0 32px var(--green),0 0 20px var(--green-glow);
+}
+
+/* ─── SERVICES ─── */
+#services{background:var(--black);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+/* FLIP CARD */
+.flip-card{
+  height:260px;perspective:1000px;cursor:none;
+}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-card.active .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:32px 24px;
+}
+.flip-front{
+  background:var(--card2);
+  border:1px solid var(--border);
+  transition:border-color .3s;
+}
+.flip-card:hover .flip-front{border-color:rgba(170,255,0,.3);}
+.flip-front svg,.flip-front .svc-svg{
+  width:64px;height:64px;stroke:var(--green);fill:none;stroke-width:1.5;
+}
+.svc-name{
+  font-family:var(--ff-m);font-size:.72rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--white);text-align:center;
+}
+.svc-line{width:30px;height:1.5px;background:var(--green);}
+
+.flip-back{
+  background:var(--green);
+  transform:rotateY(180deg);
+  border-radius:16px;
+}
+.flip-back .svc-back-name{
+  font-family:var(--ff-h);font-size:2rem;color:var(--black);letter-spacing:1px;text-align:center;
+}
+.flip-back .svc-back-desc{
+  font-size:.85rem;color:rgba(0,0,0,.65);text-align:center;line-height:1.6;font-weight:400;
+}
+
+/* ─── SKILLS ─── */
+#skills{background:var(--dark);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;}
+.skill-item{margin-bottom:4px;}
+.skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.skill-name{font-size:.9rem;font-weight:600;color:var(--white);}
+.skill-pct{font-family:var(--ff-m);font-size:.75rem;color:var(--green);}
+.skill-track{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.skill-fill{height:100%;width:0;border-radius:2px;transition:width 1.4s cubic-bezier(.25,1,.5,1);}
+.sf-ps{background:linear-gradient(90deg,#00b4ff,#0066ff);}
+.sf-ai{background:linear-gradient(90deg,#ff8c00,#ff4500);}
+.sf-cv{background:linear-gradient(90deg,#00e5b8,#00a884);}
+.sf-fg{background:linear-gradient(90deg,#00d084,#00a88a);}
+.sf-ty{background:linear-gradient(90deg,var(--green),var(--green2));}
+.sf-ct{background:linear-gradient(90deg,var(--green),var(--green2));}
+
+/* ─── GALLERY ─── */
+#gallery{background:var(--black);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;margin-bottom:60px;
+}
+.g-card{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  aspect-ratio:1;position:relative;cursor:none;
+}
+.g-card.tall{grid-row:span 2;aspect-ratio:unset;}
+.g-card.wide{grid-column:span 2;}
+.g-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  transition:transform .5s cubic-bezier(.25,1,.5,1);
+}
+.g-card:hover .g-inner{transform:scale(1.05);}
+.g-emo{font-size:2.4rem;opacity:.35;}
+.g-lbl{font-family:var(--ff-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.g-hover{
+  position:absolute;inset:0;
+  background:rgba(170,255,0,.9);border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  opacity:0;transition:opacity .3s;
+}
+.g-card:hover .g-hover{opacity:1;}
+.g-hover-title{font-family:var(--ff-h);font-size:1.5rem;color:var(--black);}
+.g-hover-sub{font-family:var(--ff-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.55);}
+.stats-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+.s-num{font-family:var(--ff-h);font-size:3.5rem;color:var(--green);line-height:1;}
+.s-lbl{font-family:var(--ff-m);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.s-div{width:1px;height:44px;background:var(--border);}
+
+/* ─── PROCESS ─── */
+#process{background:var(--dark);}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.proc-card{
+  background:var(--black);border:1px solid var(--border);
+  padding:48px 36px;position:relative;
+  transition:border-color .3s;cursor:none;
+}
+.proc-card:hover{border-color:var(--green);}
+.proc-num{font-family:var(--ff-h);font-size:5rem;color:rgba(170,255,0,.06);line-height:1;margin-bottom:16px;}
+.proc-tag{font-family:var(--ff-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.proc-title{font-family:var(--ff-h);font-size:1.9rem;margin-bottom:18px;}
+.proc-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.proc-list li{font-size:.88rem;font-weight:300;color:var(--muted);padding-left:18px;position:relative;line-height:1.6;}
+.proc-list li::before{content:'→';position:absolute;left:0;color:var(--green);}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--black);}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.t-card{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:40px;
+  transition:border-color .3s,transform .3s;cursor:none;
+}
+.t-card:hover{border-color:rgba(170,255,0,.35);transform:translateY(-4px);}
+.t-quote{font-family:var(--ff-h);font-size:3rem;color:var(--green);opacity:.3;line-height:1;margin-bottom:16px;}
+.t-text{font-size:.95rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:28px;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:12px;}
+.t-av{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(170,255,0,.08);border:1px solid rgba(170,255,0,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-h);font-size:1.2rem;color:var(--green);flex-shrink:0;
+}
+.t-name{font-size:.9rem;font-weight:600;}
+.t-role{font-family:var(--ff-m);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+/* ─── CTA BAND ─── */
+.cta-band{
+  background:var(--green);padding:80px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:40px;flex-wrap:wrap;
+}
+.cta-band-title{font-family:var(--ff-h);font-size:clamp(40px,5vw,76px);color:var(--black);line-height:.9;}
+.cta-band-sub{font-size:1rem;color:rgba(0,0,0,.5);margin-top:12px;}
+.btn-black{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--black);color:var(--green);
+  font-family:var(--ff-b);font-size:.88rem;font-weight:700;
+  padding:16px 28px 16px 32px;border-radius:50px;
+  text-decoration:none;cursor:none;flex-shrink:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-black:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(0,0,0,.4);}
+.btn-black .arr{
+  width:36px;height:36px;background:var(--green);color:var(--black);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:box-shadow .3s;
+}
+.btn-black:hover .arr,.btn-black.clicked .arr{
+  box-shadow:0 0 0 6px rgba(0,0,0,.2),0 0 28px rgba(0,0,0,.3);
+}
+
+/* ─── FOOTER ─── */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:70px 80px 40px;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px;}
+.f-logo{font-family:var(--ff-h);font-size:1.8rem;letter-spacing:3px;color:var(--green);text-shadow:0 0 16px var(--green-glow);text-decoration:none;display:block;margin-bottom:14px;}
+.f-desc{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.7;max-width:220px;}
+.f-col-title{font-family:var(--ff-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:18px;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-links a{font-size:.88rem;font-weight:300;color:var(--muted);text-decoration:none;transition:color .2s;cursor:none;}
+.f-links a:hover{color:var(--green);}
+.f-contact-item{font-size:.88rem;font-weight:300;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.f-copy{font-family:var(--ff-m);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.f-copy span{color:var(--green);}
+.social-row{display:flex;gap:10px;}
+.soc-btn{
+  width:38px;height:38px;border:1px solid var(--border);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-m);font-size:.62rem;color:var(--muted);
+  text-decoration:none;cursor:none;transition:border-color .2s,color .2s,transform .2s;
+}
+.soc-btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px);}
+
+/* ─── SCROLL REVEAL ─── */
+.sr{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;}
+.sr.on{opacity:1;transform:translateY(0);}
+.sr-l{opacity:0;transform:translateX(-32px);transition:opacity .75s ease,transform .75s ease;}
+.sr-l.on{opacity:1;transform:translateX(0);}
+.sr-r{opacity:0;transform:translateX(32px);transition:opacity .75s ease,transform .75s ease;}
+.sr-r.on{opacity:1;transform:translateX(0);}
+.sr-zoom{opacity:0;transform:scale(.85);transition:opacity .75s ease,transform .75s cubic-bezier(.34,1.56,.64,1);}
+.sr-zoom.on{opacity:1;transform:scale(1);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{min-width:unset;left:16px;right:16px;transform:none;padding:12px 20px;}
+  section{padding:80px 24px;}
+  .about-grid,.skills-grid{grid-template-columns:1fr;gap:40px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .process-grid,.testi-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+  .cta-band{padding:60px 24px;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="logo" href="#home">✦<span>KUNAL</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">My Work</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <!-- Flying app logos container -->
+  <div class="app-logos" id="appLogos"></div>
+
+  <!-- Profile photo -->
+  <div class="hero-avatar" id="heroAvatar">
+    <div class="hero-avatar-inner">
+      <span>KC</span>
+    </div>
+    <!-- Small floating badges -->
+    <div class="avatar-badge b1" style="color:#00aaff;font-size:.6rem;">Pr</div>
+    <div class="avatar-badge b2" style="color:#9b59b6;font-size:.6rem;">Ae</div>
+  </div>
+
+  <h1 class="hero-title">
+    Hi, I am Kunal &amp; I make <span class="green">YouTube<br>Thumbnails</span> and Social Media Posts.
+  </h1>
+  <p class="hero-sub">High‑impact visuals for creators and brands that boost clicks and engagement.</p>
+
+  <button class="cta-btn" id="ctaBtn" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),600);window.location='#about'">
+    Get in touch
+    <span class="cta-arrow">&#8594;</span>
+  </button>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-col sr-l">
+      <div class="about-photo">
+        <div class="about-photo-placeholder">KC</div>
+        <div class="photo-tag">Graphic Designer</div>
+      </div>
+      <div class="ab-box1"></div>
+      <div class="ab-box2"></div>
+    </div>
+    <div class="sr-r">
+      <div class="sec-eyebrow">About Me</div>
+      <h2 class="sec-heading" style="margin-bottom:20px;">About<br><span style="color:var(--green)">Me</span></h2>
+      <div class="about-text">
+        <p>I'm Kunal Choudhary, a professional Graphic Designer specializing in creating eye-catching designs for YouTube, Instagram, Facebook, and other social media platforms. With years of experience in graphic design, I help content creators and businesses boost their engagement with compelling visual content.</p>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="ik">Name:</span><span class="iv">Kunal Choudhary</span></div>
+        <div class="info-row"><span class="ik">Profession:</span><span class="iv">Graphic Designer</span></div>
+        <div class="info-row"><span class="ik">Specialization:</span><span class="iv">Social Media Graphics</span></div>
+        <div class="info-row"><span class="ik">Experience:</span><span class="iv">3+ Years</span></div>
+        <div class="info-row"><span class="ik">Phone:</span><span class="iv">+91 96505 56750</span></div>
+      </div>
+      <div class="projects-badge">
+        <span class="proj-num" id="projNum">0</span>
+        <span class="proj-txt">Project complete</span>
+      </div>
+      <a class="about-btn" href="tel:+919650556750" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),600)">
+        Contact Me
+        <span class="arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="sec-eyebrow sr">My Services</div>
+  <h2 class="sec-heading sr">Professional thumbnail design<br>services for all your <span style="color:var(--green)">social media</span> needs</h2>
+  <div class="services-grid">
+
+    <div class="flip-card sr" style="transition-delay:.04s" data-desc="Channel art and banners that make your brand stand out and attract subscribers instantly.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="30" rx="3"/><polyline points="20,42 20,54"/><polyline points="44,42 44,54"/><line x1="14" y1="54" x2="50" y2="54"/><rect x="14" y="18" width="22" height="14" rx="2"/><line x1="40" y1="22" x2="52" y2="22"/><line x1="40" y1="28" x2="52" y2="28"/></svg>
+          <div class="svc-name">YouTube Banner</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">YouTube Banner</div>
+          <div class="svc-back-desc">Channel art and banners that make your brand stand out and attract subscribers instantly.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card sr" style="transition-delay:.09s" data-desc="Scroll-stopping feed posts, stories, and reels covers designed to maximize engagement.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="48" rx="4"/><rect x="16" y="14" width="32" height="20" rx="2"/><line x1="16" y1="40" x2="48" y2="40"/><line x1="16" y1="48" x2="36" y2="48"/></svg>
+          <div class="svc-name">Instagram Posters</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">Instagram Posters</div>
+          <div class="svc-back-desc">Scroll-stopping feed posts, stories, and reels covers designed to maximize engagement.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card sr" style="transition-delay:.14s" data-desc="Distinctive logo and identity design that communicates your brand values and leaves a lasting impression.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><circle cx="32" cy="28" r="16"/><circle cx="32" cy="28" r="6"/><line x1="32" y1="12" x2="32" y2="8"/><line x1="44" y1="16" x2="47" y2="13"/><line x1="48" y1="28" x2="52" y2="28"/><line x1="32" y1="56" x2="32" y2="50"/><line x1="20" y1="48" x2="14" y2="54"/><line x1="44" y1="48" x2="50" y2="54"/></svg>
+          <div class="svc-name">Brand Logo</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">Brand Logo</div>
+          <div class="svc-back-desc">Distinctive logo and identity design that communicates your brand values and leaves a lasting impression.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card sr" style="transition-delay:.19s" data-desc="Mouth-watering visual menus and promotional food posters for restaurants, cafes, and food brands.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><circle cx="32" cy="36" r="18"/><path d="M24 36 Q32 20 40 36"/><line x1="32" y1="18" x2="32" y2="12"/><circle cx="20" cy="20" r="4"/><circle cx="44" cy="16" r="3"/><path d="M14 52 Q32 60 50 52"/></svg>
+          <div class="svc-name">Food Poster</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">Food Poster</div>
+          <div class="svc-back-desc">Mouth-watering visual menus and promotional food posters for restaurants, cafes, and food brands.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card sr" style="transition-delay:.24s" data-desc="High-converting ad creatives for Facebook, Instagram, and YouTube that drive real results.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="28" rx="4"/><line x1="6" y1="28" x2="58" y2="28"/><circle cx="16" cy="23" r="2" style="fill:var(--green);stroke:none"/><circle cx="24" cy="23" r="2" style="fill:var(--green);stroke:none"/><rect x="14" y="34" width="20" height="6" rx="2"/><rect x="38" y="34" width="12" height="6" rx="2"/></svg>
+          <div class="svc-name">Social Media Ads</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">Social Media Ads</div>
+          <div class="svc-back-desc">High-converting ad creatives for Facebook, Instagram, and YouTube that drive real results.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card sr" style="transition-delay:.29s" data-desc="Unique hand-crafted illustrations and digital art tailored to your brand's personality and message.">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg class="svc-svg" viewBox="0 0 64 64"><path d="M12 52 L28 20 L44 40 L52 28 L58 52 Z"/><circle cx="18" cy="18" r="6"/><line x1="6" y1="52" x2="58" y2="52"/></svg>
+          <div class="svc-name">Custom Illustrations</div>
+          <div class="svc-line"></div>
+        </div>
+        <div class="flip-back">
+          <div class="svc-back-name">Custom Illustrations</div>
+          <div class="svc-back-desc">Unique hand-crafted illustrations and digital art tailored to your brand's personality and message.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="sec-eyebrow sr">My Skills</div>
+  <h2 class="sec-heading sr">My <span style="color:var(--green)">Skills</span></h2>
+  <p class="sr" style="color:var(--muted);max-width:700px;text-align:center;margin:0 auto 48px;font-weight:300;line-height:1.7;">Adobe Photoshop, Illustrator, InDesign, logo &amp; branding design, typography, color theory, social media graphics, UI/UX basics, creativity, and visual communication.</p>
+  <div class="skills-grid" id="skillsGrid">
+    <div class="skill-item sr"><div class="skill-header"><span class="skill-name">Adobe Photoshop</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill sf-ps" data-w="95"></div></div></div>
+    <div class="skill-item sr" style="transition-delay:.07s"><div class="skill-header"><span class="skill-name">Adobe Illustrator</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill sf-ai" data-w="90"></div></div></div>
+    <div class="skill-item sr" style="transition-delay:.12s"><div class="skill-header"><span class="skill-name">Canva Pro</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill sf-cv" data-w="85"></div></div></div>
+    <div class="skill-item sr" style="transition-delay:.17s"><div class="skill-header"><span class="skill-name">Figma</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill sf-fg" data-w="80"></div></div></div>
+    <div class="skill-item sr" style="transition-delay:.22s"><div class="skill-header"><span class="skill-name">Typography</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill sf-ty" data-w="88"></div></div></div>
+    <div class="skill-item sr" style="transition-delay:.27s"><div class="skill-header"><span class="skill-name">Color Theory</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill sf-ct" data-w="92"></div></div></div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="sec-eyebrow sr">Thumbnail Gallery</div>
+  <h2 class="sec-heading sr">Explore our collection of stunning thumbnails<br>for <span style="color:var(--green)">YouTube, Instagram, Facebook</span></h2>
+  <div class="gallery-grid">
+    <div class="g-card tall sr"><div class="g-inner"><span class="g-emo">🎬</span><span class="g-lbl">YouTube</span></div><div class="g-hover"><div class="g-hover-title">YT Thumbnail</div><div class="g-hover-sub">Gaming Channel</div></div></div>
+    <div class="g-card sr" style="transition-delay:.06s"><div class="g-inner"><span class="g-emo">📸</span><span class="g-lbl">Instagram</span></div><div class="g-hover"><div class="g-hover-title">IG Poster</div><div class="g-hover-sub">Lifestyle</div></div></div>
+    <div class="g-card sr" style="transition-delay:.1s"><div class="g-inner"><span class="g-emo">✦</span><span class="g-lbl">Logo</span></div><div class="g-hover"><div class="g-hover-title">Brand Logo</div><div class="g-hover-sub">Tech Startup</div></div></div>
+    <div class="g-card wide sr" style="transition-delay:.14s"><div class="g-inner"><span class="g-emo">📢</span><span class="g-lbl">Social Ad</span></div><div class="g-hover"><div class="g-hover-title">Social Ad</div><div class="g-hover-sub">E-commerce</div></div></div>
+    <div class="g-card sr" style="transition-delay:.06s"><div class="g-inner"><span class="g-emo">🍕</span><span class="g-lbl">Food</span></div><div class="g-hover"><div class="g-hover-title">Food Poster</div><div class="g-hover-sub">Restaurant</div></div></div>
+    <div class="g-card sr" style="transition-delay:.1s"><div class="g-inner"><span class="g-emo">🎨</span><span class="g-lbl">Illustration</span></div><div class="g-hover"><div class="g-hover-title">Custom Art</div><div class="g-hover-sub">Personal Brand</div></div></div>
+    <div class="g-card tall sr" style="transition-delay:.14s"><div class="g-inner"><span class="g-emo">🎬</span><span class="g-lbl">Thumbnail</span></div><div class="g-hover"><div class="g-hover-title">YT Thumbnail</div><div class="g-hover-sub">Tech Channel</div></div></div>
+    <div class="g-card sr" style="transition-delay:.06s"><div class="g-inner"><span class="g-emo">📢</span><span class="g-lbl">Banner</span></div><div class="g-hover"><div class="g-hover-title">YT Banner</div><div class="g-hover-sub">Music Artist</div></div></div>
+    <div class="g-card sr" style="transition-delay:.1s"><div class="g-inner"><span class="g-emo">✦</span><span class="g-lbl">Branding</span></div><div class="g-hover"><div class="g-hover-title">Brand Kit</div><div class="g-hover-sub">Fashion</div></div></div>
+  </div>
+  <div class="stats-row sr">
+    <div><span class="s-num" data-target="500" data-suffix="+">0</span><div class="s-lbl">Thumbnails Created</div></div>
+    <div class="s-div"></div>
+    <div><span class="s-num" data-target="150" data-suffix="+">0</span><div class="s-lbl">Happy Clients</div></div>
+    <div class="s-div"></div>
+    <div><span class="s-num" data-target="50" data-suffix="+">0</span><div class="s-lbl">YouTube Channels</div></div>
+    <div class="s-div"></div>
+    <div><span class="s-num" data-target="3" data-suffix="+">0</span><div class="s-lbl">Years Experience</div></div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div class="sec-eyebrow sr">How it works</div>
+  <h2 class="sec-heading sr">How it <span style="color:var(--green)">works</span></h2>
+  <div class="process-grid">
+    <div class="proc-card sr" style="transition-delay:.05s"><div class="proc-num">01</div><div class="proc-tag">Step One</div><div class="proc-title">Define Your<br>Project Goals</div><ul class="proc-list"><li>Identify what you need (logo, thumbnail, social posts)</li><li>Determine purpose and audience for the design</li><li>Set a budget and timeline</li></ul></div>
+    <div class="proc-card sr" style="transition-delay:.12s"><div class="proc-num">02</div><div class="proc-tag">Step Two</div><div class="proc-title">Discuss Timeline<br>&amp; Budget</div><ul class="proc-list"><li>Agree deadlines for drafts and final delivery</li><li>Set expectations on number of revisions</li><li>Confirm payment terms (deposit or milestones)</li></ul></div>
+    <div class="proc-card sr" style="transition-delay:.19s"><div class="proc-num">03</div><div class="proc-tag">Step Three</div><div class="proc-title">Approve &amp;<br>Receive Final Files</div><ul class="proc-list"><li>Approve the final design</li><li>Receive correct file formats (JPEG, PNG, PDF, AI)</li><li>Confirm usage rights</li></ul></div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="sec-eyebrow sr">Testimonials</div>
+  <h2 class="sec-heading sr">Don't take my word for it — <span style="color:var(--green)">Take theirs</span></h2>
+  <div class="testi-grid">
+    <div class="t-card sr" style="transition-delay:.05s"><div class="t-quote">"</div><p class="t-text">Kunal completely transformed my YouTube channel. My CTR jumped significantly after he redesigned my thumbnails. He understood my niche instantly.</p><div class="t-author"><div class="t-av">R</div><div><div class="t-name">Rahul Sharma</div><div class="t-role">YouTube Creator · Tech</div></div></div></div>
+    <div class="t-card sr" style="transition-delay:.1s"><div class="t-quote">"</div><p class="t-text">We hired Kunal for our Instagram content and engagement doubled within weeks. His sense of design is sharp, modern, and always on-brand.</p><div class="t-author"><div class="t-av">P</div><div><div class="t-name">Priya Mehta</div><div class="t-role">Brand Manager · Fashion</div></div></div></div>
+    <div class="t-card sr" style="transition-delay:.15s"><div class="t-quote">"</div><p class="t-text">The logo he made for our restaurant is exactly what we envisioned but better. Fast turnaround, professional communication, stunning results.</p><div class="t-author"><div class="t-av">A</div><div><div class="t-name">Amit Khanna</div><div class="t-role">Restaurant Owner · Delhi</div></div></div></div>
+    <div class="t-card sr" style="transition-delay:.2s"><div class="t-quote">"</div><p class="t-text">Kunal's thumbnails are consistently click-worthy. He knows exactly how to use color, text, and contrast to make viewers stop scrolling.</p><div class="t-author"><div class="t-av">S</div><div><div class="t-name">Sneha Gupta</div><div class="t-role">Content Creator · Lifestyle</div></div></div></div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<div class="cta-band">
+  <div>
+    <div class="cta-band-title">I'M AVAILABLE FOR<br>THUMBNAIL DESIGN<br>PROJECTS</div>
+    <div class="cta-band-sub">Ready to create eye-catching thumbnails that boost engagement.</div>
+  </div>
+  <a class="btn-black" href="tel:+919650556750" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),600)">
+    Contact Me
+    <span class="arr">→</span>
+  </a>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a class="f-logo" href="#home">✦KUNAL</a>
+      <p class="f-desc">Professional thumbnail design services for YouTube and social media. High-impact visuals that boost clicks and engagement.</p>
+    </div>
+    <div>
+      <div class="f-col-title">Links</div>
+      <ul class="f-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">Process</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Services</div>
+      <ul class="f-links">
+        <li><a href="#services">Logo &amp; Illustration</a></li>
+        <li><a href="#services">Posters</a></li>
+        <li><a href="#services">Banners</a></li>
+        <li><a href="#services">Social Media Post</a></li>
+        <li><a href="#services">Graphic Design</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Have a Question?</div>
+      <div class="f-contact-item">📍 Dwarka, Delhi 110059</div>
+      <div class="f-contact-item">📞 +91 96505 56750</div>
+      <div class="f-contact-item">🌐 kunalgraphics.in</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">kunalgraphics.in Copyright ©2025 All rights reserved | Made by <span>MANGO</span> aka Rudraksh &amp; Nakshatra</span>
+    <div class="social-row">
+      <a class="soc-btn" href="#">in</a>
+      <a class="soc-btn" href="#">ig</a>
+      <a class="soc-btn" href="#">yt</a>
+      <a class="soc-btn" href="#">fb</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══ CURSOR ═══ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function tick(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button,.flip-card,.t-card,.proc-card,.g-card,.tag-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');ring.classList.add('big');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');ring.classList.remove('big');});
+});
+
+/* ═══ NAV SCROLL ═══ */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+/* ═══ ACTIVE NAV ═══ */
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur2='home';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-140)cur2=s.id;});
+  nls.forEach(a=>{
+    const active=a.getAttribute('href')==='#'+cur2||
+      (cur2==='about'&&a.getAttribute('href')==='#about')||
+      (cur2==='testimonials'&&a.getAttribute('href')==='#testimonials')||
+      (cur2==='process'&&a.getAttribute('href')==='#process');
+    a.classList.toggle('active',active);
+  });
+});
+
+/* ═══ FLYING APP LOGOS ═══ */
+const APPS=[
+  {label:'Ps',color:'#00aaff',bg:'#001a2e'},
+  {label:'Ai',color:'#ff8c00',bg:'#2a1200'},
+  {label:'Pr',color:'#9b59b6',bg:'#1a0a2a'},
+  {label:'Ae',color:'#8855ff',bg:'#12002a'},
+  {label:'Lr',color:'#4ec9e0',bg:'#001a22'},
+  {label:'Id',color:'#ff4499',bg:'#2a0018'},
+  {label:'Xd',color:'#ff2bb2',bg:'#250020'},
+  {label:'Fg',color:'#00d4a4',bg:'#001a12'},
+  {label:'Cn',color:'#00b4d8',bg:'#001d26'},
+];
+const container=document.getElementById('appLogos');
+const W=()=>window.innerWidth, H=()=>window.innerHeight;
+
+function spawnLogo(){
+  const app=APPS[Math.floor(Math.random()*APPS.length)];
+  const el=document.createElement('div');
+  el.className='app-logo';
+
+  // Random start position around edges/center area
+  const side=Math.floor(Math.random()*4);
+  let sx,sy;
+  if(side===0){sx=Math.random()*W()*0.35;sy=Math.random()*H();}
+  else if(side===1){sx=W()*0.65+Math.random()*W()*0.35;sy=Math.random()*H();}
+  else if(side===2){sx=Math.random()*W();sy=Math.random()*H()*0.3;}
+  else{sx=Math.random()*W();sy=H()*0.7+Math.random()*H()*0.3;}
+
+  el.style.left=sx+'px';
+  el.style.top=sy+'px';
+  el.style.background=app.bg;
+  el.style.color=app.color;
+  el.style.border=`1px solid ${app.color}33`;
+  el.style.boxShadow=`0 0 12px ${app.color}33`;
+  el.style.fontSize='.65rem';
+  el.style.fontWeight='700';
+
+  // Movement
+  const angle=Math.random()*Math.PI*2;
+  const dist=120+Math.random()*200;
+  const tx=(Math.cos(angle)*dist)+'px';
+  const ty=(Math.sin(angle)*dist)+'px';
+  const rot=(Math.random()*40-20)+'deg';
+  const dur=3+Math.random()*4;
+
+  el.style.setProperty('--tx',tx);
+  el.style.setProperty('--ty',ty);
+  el.style.setProperty('--rot',rot);
+  el.style.animationDuration=dur+'s';
+  el.style.animationDelay='0s';
+  el.innerHTML=`<span style="color:${app.color};font-weight:700;font-size:.6rem;">${app.label}</span>`;
+
+  container.appendChild(el);
+  setTimeout(()=>el.remove(),dur*1000+100);
+}
+
+// Spawn logos continuously only when hero is visible
+setInterval(()=>{
+  const hero=document.getElementById('home');
+  const rect=hero.getBoundingClientRect();
+  if(rect.bottom>0&&rect.top<window.innerHeight){
+    spawnLogo();
+    if(Math.random()>.5)spawnLogo();
+  }
+},400);
+
+/* ═══ SCROLL REVEAL ═══ */
+const srObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const delay=parseFloat(el.style.transitionDelay||0)*1000;
+      setTimeout(()=>el.classList.add('on'),delay>0?0:0);
+      el.classList.add('on');
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.sr,.sr-l,.sr-r,.sr-zoom').forEach(el=>srObs.observe(el));
+
+/* ═══ SERVICE CARD FLIP on SCROLL ═══ */
+const flipObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const card=e.target;
+      setTimeout(()=>{
+        card.classList.add('flipped');
+        setTimeout(()=>card.classList.remove('flipped'),700);
+      },parseFloat(card.style.transitionDelay||0)*1000+200);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.flip-card').forEach(c=>flipObs.observe(c));
+
+// Click on service card = stay green (active)
+document.querySelectorAll('.flip-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.querySelectorAll('.flip-card').forEach(c=>c.classList.remove('active'));
+    card.classList.toggle('active');
+  });
+  card.addEventListener('mouseenter',()=>card.classList.add('flipped'));
+  card.addEventListener('mouseleave',()=>{if(!card.classList.contains('active'))card.classList.remove('flipped');});
+});
+
+/* ═══ SKILL BARS ═══ */
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach((f,i)=>{
+        setTimeout(()=>f.style.width=f.dataset.w+'%',i*80);
+      });
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const sg=document.getElementById('skillsGrid');
+if(sg)skillObs.observe(sg);
+
+/* ═══ COUNT UP ═══ */
+function countUp(el,target,suffix){
+  let n=0,dur=2000,step=16,inc=target/(dur/step);
+  const t=setInterval(()=>{n=Math.min(n+inc,target);el.textContent=Math.floor(n)+suffix;if(n>=target)clearInterval(t);},step);
+}
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.s-num[data-target]').forEach(el=>{
+        const t=+el.dataset.target,s=el.dataset.suffix||'';
+        delete el.dataset.target;countUp(el,t,s);
+      });
+      // About projects badge
+      const pn=document.getElementById('projNum');
+      if(pn&&pn.dataset&&!pn._counted){pn._counted=true;countUp(pn,142,'');}
+      cntObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+document.querySelectorAll('.stats-row,#about').forEach(el=>cntObs.observe(el));
+
+/* ═══ ARROW GLOW on CLICK ═══ */
+document.querySelectorAll('[onclick],.cta-btn,.about-btn,.btn-black').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    this.classList.add('clicked');
+    // Ripple effect
+    const ripple=document.createElement('span');
+    ripple.style.cssText=`position:absolute;border-radius:50%;background:rgba(170,255,0,0.35);width:10px;height:10px;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none;top:50%;left:50%;margin:-5px 0 0 -5px;`;
+    this.style.position='relative';this.style.overflow='hidden';
+    this.appendChild(ripple);
+    setTimeout(()=>{this.classList.remove('clicked');ripple.remove();},700);
+  });
+});
+
+// Add ripple keyframe
+const styleSheet=document.createElement('style');
+styleSheet.textContent='@keyframes ripple{to{transform:scale(20);opacity:0;}}';
+document.head.appendChild(styleSheet);
+
+/* ═══ Smooth section fade on scroll ═══ */
+// Parallax subtle effect for hero
+window.addEventListener('scroll',()=>{
+  const hero=document.getElementById('home');
+  const offset=window.scrollY;
+  if(hero)hero.style.transform=`translateY(${offset*0.15}px)`;
+  if(container)container.style.opacity=Math.max(0,1-offset/400);
+});
+</script>
+</body>
+</html>
